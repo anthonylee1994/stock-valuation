@@ -16,6 +16,8 @@ export const StockChart = React.memo<Props>(({symbol, market}) => {
     const [settledSrc, setSettledSrc] = React.useState<string | null>(null);
     const isLoading = settledSrc !== src;
 
+    const href = market === "us_market" ? `https://finviz.com/stock?t=${symbol}` : `https://www.aastocks.com/tc/stocks/quote/detailchart.aspx?symbol=${symbol.replace(".HK", "")}`;
+
     return (
         <div className={`relative ${isLoading ? "min-h-46" : ""}`}>
             {isLoading && (
@@ -28,13 +30,15 @@ export const StockChart = React.memo<Props>(({symbol, market}) => {
                     </ProgressCircle>
                 </div>
             )}
-            <img
-                src={src}
-                className={`w-full border-none ${market === "us_market" ? "hue-rotate-180 invert" : ""} ${isLoading ? "opacity-0" : ""}`}
-                alt="Stock Chart"
-                onLoad={() => setSettledSrc(src)}
-                onError={() => setSettledSrc(src)}
-            />
+            <a href={href} target="_blank" rel="noopener noreferrer">
+                <img
+                    src={src}
+                    className={`w-full border-none ${market === "us_market" ? "hue-rotate-180 invert" : ""} ${isLoading ? "opacity-0" : ""}`}
+                    alt="Stock Chart"
+                    onLoad={() => setSettledSrc(src)}
+                    onError={() => setSettledSrc(src)}
+                />
+            </a>
         </div>
     );
 });
