@@ -72,7 +72,7 @@ pnpm dev
 - `pnpm preview` - 預覽生產版本
 - `pnpm lint` - 跑 ESLint 檢查程式碼
 - `pnpm lint:fix` - 自動修復 ESLint 問題
-- `pnpm format` - 用 Prettier 格式化程式碼
+- `pnpm format` - 用 Biome 格式化程式碼
 - `pnpm type-check` - 檢查 TypeScript 型別
 - `pnpm test` - 執行測試
 - `pnpm test:ui` - 用 UI 介面執行測試
